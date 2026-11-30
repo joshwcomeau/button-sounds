@@ -23,6 +23,7 @@
     "react-dom": "^19.3.0",
     "styled-components": "^6.5.3",
     "three": "^0.186.1",
+    "unmute-ios-audio": "^3.3.0",
     "use-sound": "^5.0.0"
   },
   "devDependencies": {

@@ -3,6 +3,7 @@ import styled, { keyframes } from 'styled-components';
 import ButtonSounds from 'button-sounds';
 import { highlightAll } from 'microlighter';
 import 'microlighter/themes/tokyo-night.css';
+import unmuteAudio from 'unmute-ios-audio';
 
 import { SALE, SALE_ENDS } from '@/constants';
 import useInterval from '@/hooks/use-interval';

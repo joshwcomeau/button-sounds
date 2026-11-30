@@ -117,6 +117,9 @@ importers:
       three:
         specifier: ^0.186.1
         version: 0.186.1
+      unmute-ios-audio:
+        specifier: ^3.3.0
+        version: 3.3.0
       use-sound:
         specifier: ^5.0.0
         version: 5.0.0(react@19.3.0)
@@ -2604,6 +2607,9 @@ packages:
     resolution: {integrity: sha512-yLSH4py7oFH3oG/9K+XWrz1pSi3dfUrWEnInbxMfArOfc1+33BlGPQtLsOYwvdMy11AwUBetYuaRxSPqgkq+8g==}
     engines: {node: '>=4'}
 
+  unmute-ios-audio@3.3.0:
+    resolution: {integrity: sha512-MmoCOrsS2gn3wLT2tT+hF56Q4V4kksIKn2LHrwAtX6umzQwQHDWSh1slMzH+0WuxTZ62s3w8/wsfIII1FQ7ACg==}
+
   unplugin@2.3.11:
     resolution: {integrity: sha512-5uKD0nqiYVzlmCRs01Fhs2BdkEgBS3SAVP6ndrBsuK42iC2+JHyxM05Rm9G8+5mkmRtzMZGY8Ct5+mliZxU/Ww==}
     engines: {node: '>=18.12.0'}
@@ -4973,6 +4979,8 @@ snapshots:
   undici-types@8.9.0: {}
 
   unicode-emoji-modifier-base@1.0.0: {}
+
+  unmute-ios-audio@3.3.0: {}
 
   unplugin@2.3.11:
     dependencies:
