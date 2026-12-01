@@ -352,7 +352,7 @@ export const SOUND_DATA: Record<SoundName, SoundData> = {
           back produces a pitched, resonant sound.
         </p>
         <p>
-          Try cranking the “Random Pitch” to around 0.25 for a fun musical
+          Try cranking the “Random Pitch” to around 0.24 for a fun musical
           effect!
         </p>
       </>
