@@ -12,163 +12,244 @@ import useLocalStorageState from '@/hooks/use-local-storage-state';
 import BGMProvider from '@/components/BGMProvider/BGMProvider';
 import SoundSettingsProvider from '@/components/SoundSettingsProvider';
 import CRTEffect from '@/components/CRTEffect/CRTEffect';
-import CRTControls from '@/components/CRTControls/CRTControls';
-import ProjectByJosh from '@/components/ProjectByJosh/ProjectByJosh';
-import MainDemo from '@/components/MainDemo/MainDemo';
-import ProjectInfo from '@/components/ProjectInfo/ProjectInfo';
-import { ShapeLayer } from '@/components/ButtonShapes/ButtonShapes';
-import BouncyLetters from '@/components/BouncyLetters/BouncyLetters';
-import Footer from '@/components/Footer/Footer';
-import Taskbar from '@/components/Taskbar/Taskbar';
-import SaleBanner from '@/components/SaleBanner/SaleBanner';
+import Screw from '@/components/Screw/Screw';
+import PatternDither from '@/components/BackgroundPatterns/PatternDither';
+import RainbowBorder, {
+  RAINBOW_STRIPE_COLORS,
+  generateRainbowGradient,
+} from '@/components/SaleBanner/RainbowBorder';
+import BevelEdge from '@/components/BevelEdge/BevelEdge';
 
 import { SOUNDS_PATH } from './constants';
 
-// We self-host all of the button sounds rather than use the CDN. Two main reasons for this:
-// 1. The sounds are the whole point of the website, so if the CDN goes down, the website stops making sense. Better to link the two so that the sounds will always be available when the website is up and running.
-// 2. I show a loading spinner while the audio file is loading (see `useSoundResourceLoading.ts`), and we do this using PerformanceObserver. I'm not actually sure if this works with third-party assets, but even if it does today, that feels like something that could change in the future.
-ButtonSounds.setPath(SOUNDS_PATH);
-
-function isSaleRunning() {
-  return SALE && new Date() < SALE_ENDS;
-}
-
 function App() {
-  const [crtStrength, setCrtStrength] = useLocalStorageState(
-    'crt-strength',
-    0.7,
-  );
-  const [showSaleBanner, setShowSaleBanner] = React.useState(isSaleRunning);
-
-  React.useEffect(() => {
-    document.body.dataset.syntaxTheme = 'tokyo-night';
-    highlightAll().catch((error: unknown) => {
-      console.error(error);
-    });
-  }, []);
-
-  useInterval(
-    () => {
-      if (!isSaleRunning()) {
-        setShowSaleBanner(false);
-      }
-    },
-    showSaleBanner ? 1000 : null,
-  );
-
   return (
     <BGMProvider>
       <SoundSettingsProvider>
-        {showSaleBanner && (
-          <SaleBanner handleDismiss={() => setShowSaleBanner(false)} />
-        )}
-        <CRTControls
-          crtStrength={crtStrength}
-          setCrtStrength={setCrtStrength}
-          shiftBelowSaleBanner={showSaleBanner}
-        />
-        <Container>
-          <Wrapper>
-            <ShapeLayer layer="background" />
-            <Header>
-              <h1>Button Sounds</h1>
-              <p>
-                A <Free>free</Free> collection of 50+ professionally-recorded
-                multi-sampled clicks and toggles. Distributed as an NPM package
-                with optional React bindings.
-              </p>
-              <ProjectByJosh />
-            </Header>
+        <Wrapper>
+          <BorderOuter>
+            <TLScrew />
+            <TRScrew />
+            <BLScrew />
+            <BRScrew />
+            <BorderInner>
+              <BorderInnerDither patternId="d" />
+              <MainOuter>
+                <BevelEdge
+                  borderWidth={2}
+                  side="top"
+                  color="var(--color-gray-50)"
+                  radius={28}
+                />
+                <BevelEdge
+                  borderWidth={2}
+                  side="bottom"
+                  color="var(--color-gray-300)"
+                  radius={14}
+                />
+                <MainInner>
+                  <BevelEdge
+                    borderWidth={2}
+                    side="top"
+                    color="var(--color-gray-500)"
+                    radius={20}
+                  />
+                  <BevelEdge
+                    borderWidth={2}
+                    side="bottom"
+                    color="var(--color-gray-100)"
+                    radius={8}
+                  />
+                  <Content>
+                    {/* <RainbowBorder /> */}
+                    <Title>
+                      <PreTitle>Creating beveled corners with</PreTitle>
+                      <Big>corner-shape</Big>
+                    </Title>
+                  </Content>
+                </MainInner>
+              </MainOuter>
+            </BorderInner>
+          </BorderOuter>
 
-            <MainDemo />
+          <DecorativeBaseWrapper>
+            <DecorativeBase />
+          </DecorativeBaseWrapper>
 
-            <StyledProjectInfo />
-
-            <Footer />
-
-            <ShaderPortal id="celebratory-shader-wrapper" />
-
-            <CRTEffect strength={crtStrength} />
-          </Wrapper>
-        </Container>
-        <Taskbar />
+          <CRTEffect strength={0.7} />
+        </Wrapper>
       </SoundSettingsProvider>
     </BGMProvider>
   );
 }
 
-// NOTE: I need this for `ShapeLayer`; it uses `position; absolute; inset: 0`, which by default uses the initial containing block, and as a result, images below the fold get cut off due to overflow: hidden. So, this element wraps around everything and creates a containing block so that we aren't locked to the ICB.
-const Container = styled.div`
-  position: relative;
-  reading-order: 2;
-  isolation: isolate;
-`;
-
-const Wrapper = styled.main`
-  display: flex;
-  flex-direction: column;
-  max-width: 60rem;
-  padding-top: 3rem;
-  /* Leave space for the taskbar! */
-  padding-bottom: 2rem;
-  margin-inline: auto;
-`;
-
-const scaleIn = keyframes`
-  from {
-    transform: scale(0.95);
-  }
-`;
-
-const Header = styled.header`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  max-width: 45rem;
-  margin-inline: auto;
-  margin-bottom: 4rem;
-  padding-block: 4rem;
-  text-align: center;
-  animation: fadeFromTransparent 400ms 100ms backwards;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation:
-      fadeFromTransparent 400ms 100ms backwards,
-      ${scaleIn} 300ms 100ms backwards;
-  }
-
-  h1 {
-    padding-inline: 1rem;
-    font-size: 4rem;
-    letter-spacing: -1px;
-    /* Smaller line-height because the font size is so big: */
-    line-height: 1.1;
-    margin-bottom: 0.25em;
-  }
-
-  p {
-    padding-inline: 1rem;
-    text-wrap: balance;
-    margin-bottom: 2rem;
-    font-size: 1.125rem;
-  }
-`;
-
-const StyledProjectInfo = styled(ProjectInfo)`
-  margin-top: 8rem;
-`;
-
-const Free = styled(BouncyLetters)`
-  font-weight: 700;
-`;
-
-const ShaderPortal = styled.div`
-  pointer-events: none;
+const Wrapper = styled.div`
+  width: calc(1280px - 6px);
+  height: calc(675px - 6px);
+  margin: auto;
   position: fixed;
   inset: 0;
-  isolation: isolated;
+  outline: 2px solid var(--color-gray-600);
+  outline-offset: 4px;
+  border-radius: 6px;
+  corner-shape: bevel;
+`;
+
+const BorderOuter = styled.div`
+  position: absolute;
+  inset: 0;
+  background: var(--color-gray-500);
+  border-radius: 6px;
+  corner-shape: bevel;
+`;
+
+const BorderInner = styled.div`
+  position: absolute;
+  inset: 6px;
+  bottom: 82px;
+  background: var(--color-background);
+  border-radius: 32px 32px 16px 16px;
+  corner-shape: bevel;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+  }
+
+  &::before {
+    border-top: 1px solid black;
+  }
+
+  &::after {
+    border-bottom: 1px solid white;
+  }
+`;
+
+const BorderInnerDither = styled(PatternDither)`
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  opacity: 0.15;
+`;
+
+const MainOuter = styled.div`
+  position: absolute;
+  inset: 16px;
+  border-radius: 28px 28px 14px 14px;
+  corner-shape: bevel;
+  background: var(--color-background);
+  border: 2px solid var(--color-gray-100);
+`;
+
+const MainInner = styled.div`
+  position: absolute;
+  inset: 8px;
+  border-radius: 20px 20px 8px 8px;
+  corner-shape: inherit;
+  background: var(--color-background);
+  border: 2px solid var(--color-gray-100);
+`;
+
+const Content = styled.div`
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    top: 32px;
+    background: white;
+    border-radius: 50px 50px 0 0;
+    corner-shape: bevel;
+    height: 50px;
+    filter: blur(20px);
+    opacity: 0.2;
+  }
+`;
+
+const Title = styled.h1`
+  position: absolute;
+  inset: 0;
+  top: 72px;
+  margin-inline: auto;
+  width: fit-content;
+  height: fit-content;
+  text-align: center;
+  color: white;
+  line-height: 1.15;
+`;
+
+const PreTitle = styled.span`
+  font-size: 38px;
+  font-weight: 400;
+`;
+
+const Big = styled.span`
+  display: block;
+  font-size: 120px;
+
+  font-weight: 700;
+  font-family: var(--font-family-mono);
+`;
+
+const StyledScrew = styled(Screw)`
+  --inset: 5px;
+  position: absolute;
+
+  @supports not (corner-shape: bevel) {
+    display: none;
+  }
+`;
+const TLScrew = styled(StyledScrew)`
+  top: var(--inset);
+  left: var(--inset);
+`;
+const TRScrew = styled(StyledScrew)`
+  top: var(--inset);
+  right: var(--inset);
+`;
+const BLScrew = styled(StyledScrew)`
+  bottom: var(--inset);
+  left: var(--inset);
+`;
+const BRScrew = styled(StyledScrew)`
+  bottom: var(--inset);
+  right: var(--inset);
+`;
+
+const DecorativeBaseWrapper = styled.div`
+  --padding: 3px;
+  --angled-inset: 32px;
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  background: var(--color-background);
+  padding: var(--padding);
+  border-radius: 0 0 var(--angled-inset) var(--angled-inset);
+  corner-shape: bevel;
+  border-top: 3px double var(--color-gray-600);
+`;
+const DecorativeBase = styled.div`
+  --trimmed-inset: calc(var(--angled-inset) - var(--padding) / 2);
+  height: 4rem;
+  background: ${generateRainbowGradient({
+    colors: RAINBOW_STRIPE_COLORS,
+    stripeWidth: 4,
+    gapWidth: 2,
+  })};
+  border-radius: 0 0 var(--trimmed-inset) var(--trimmed-inset);
+  corner-shape: bevel;
 `;
 
 export default App;

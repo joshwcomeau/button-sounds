@@ -22,8 +22,8 @@ const Wrapper = styled.div`
   display: grid;
   place-content: center;
   background: white;
-  width: 8px;
-  padding: 2px;
+  width: 16px;
+  padding: 4px;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   box-shadow: 0px 1px 0px hsl(0deg 0% 0% / 0.25);

@@ -7,7 +7,7 @@ import usePrefersReducedMotion from '@/hooks/use-prefers-reduced-motion';
 
 const SHIFT_INTERVAL = QUARTER_NOTE_MS;
 
-const RAINBOW_STRIPE_COLORS = [
+export const RAINBOW_STRIPE_COLORS = [
   'hsl(350deg 100% 60%)',
   'hsl(45deg 100% 55%)',
   'hsl(130deg 100% 70%)',
@@ -22,19 +22,6 @@ function RainbowBorder({
 }: React.ComponentPropsWithoutRef<'div'>) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [colors, setColors] = React.useState(RAINBOW_STRIPE_COLORS);
-
-  useInterval(
-    () => {
-      setColors((current) => {
-        const [first, ...rest] = current;
-        if (first === undefined) {
-          return current;
-        }
-        return [...rest, first];
-      });
-    },
-    prefersReducedMotion ? null : SHIFT_INTERVAL,
-  );
 
   return (
     <Stripe
@@ -51,7 +38,7 @@ function RainbowBorder({
   );
 }
 
-function generateRainbowGradient({
+export function generateRainbowGradient({
   colors,
   stripeWidth,
   gapWidth,
@@ -75,17 +62,13 @@ function generateRainbowGradient({
     ];
   });
 
-  return `repeating-linear-gradient(${angle}deg, ${stops.join(', ')})`;
+  return `repeating-linear-gradient(-${angle}deg, ${stops.join(', ')})`;
 }
 
 const Stripe = styled.div`
   position: absolute;
-  top: 0;
-  left: 2px;
-  right: 2px;
-  height: 4px;
-  outline: 2px solid var(--color-background);
-  border-radius: 0px 0px 4px 4px;
+  inset: 2px;
+  height: 16px;
   corner-shape: bevel;
 `;
 
