@@ -10,7 +10,7 @@ export const SONG_BPM = 100;
 export const QUARTER_NOTE_MS = (60 / SONG_BPM) * 1000;
 
 // 'blackFriday' | 'spring' | null
-export const SALE = 'blackFriday';
+export const SALE = null;
 export const SALE_ENDS = new Date('2026-12-02T17:00:00-05:00');
 
 export const SUPERHEADER_HEIGHT = 3; // rems
