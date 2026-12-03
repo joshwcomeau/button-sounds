@@ -30,7 +30,7 @@ import { SOUNDS_PATH } from './constants';
 ButtonSounds.setPath(SOUNDS_PATH);
 
 function isSaleRunning() {
-  return SALE && new Date() < SALE_ENDS;
+  return !!SALE && new Date() < SALE_ENDS;
 }
 
 function App() {
