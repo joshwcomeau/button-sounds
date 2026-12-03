@@ -24,6 +24,10 @@ import SaleBanner from '@/components/SaleBanner/SaleBanner';
 
 import { SOUNDS_PATH } from './constants';
 
+// This package claims to make iOS sound playback more reliable.
+// Evidently this package uses the same technique as Howler, but I load Howler asynchronously, so it could be good to do this ASAP.
+unmuteAudio();
+
 // We self-host all of the button sounds rather than use the CDN. Two main reasons for this:
 // 1. The sounds are the whole point of the website, so if the CDN goes down, the website stops making sense. Better to link the two so that the sounds will always be available when the website is up and running.
 // 2. I show a loading spinner while the audio file is loading (see `useSoundResourceLoading.ts`), and we do this using PerformanceObserver. I'm not actually sure if this works with third-party assets, but even if it does today, that feels like something that could change in the future.
